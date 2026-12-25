@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <title>奶油童话 · 圣诞夜祝福</title>
+  <link rel="stylesheet" href="css/style.css?v=20261225j">
+  <script defer src="js/config.js?v=20261225j"></script>
+  <script defer src="js/audio.js?v=20261225j"></script>
+  <script defer src="js/scene-backdrop.js?v=20261225j"></script>
+  <script defer src="js/scene-tree.js?v=20261225j"></script>
+  <script defer src="js/scene-fx.js?v=20261225j"></script>
+  <script defer src="js/camera-input.js?v=20261225j"></script>
+  <script defer src="js/dawn-ui.js?v=20261225j"></script>
+  <script defer src="js/ui.js?v=20261225j"></script>
+  <script defer src="js/main.js?v=20261225j"></script>
+</head>
+<body data-theme="gingerbread" class="is-idle">
+  <canvas id="scene-canvas" aria-label="奶油童话圣诞夜互动场景"></canvas>
+
+  <div id="replay-fade" aria-hidden="true"></div>
+
+  <div id="intro-overlay" role="dialog" aria-label="开启童话圣诞夜">
+    <button id="start-btn" type="button" class="intro-hitarea">
+      <span class="intro-prompt-wrap">
+        <span id="intro-prompt">
+          <svg class="intro-star-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2.5L14.4 9.6L21.5 12L14.4 14.4L12 21.5L9.6 14.4L2.5 12L9.6 9.6Z" fill="currentColor" fill-opacity="0.22"/>
+            <circle cx="19" cy="5" r="1.1" fill="currentColor" stroke="none"/>
+          </svg>
+          <span>轻点星愿微光，点亮童话圣诞夜</span>
+        </span>
+        <span class="intro-sub">打开声音，开启这段奶油冬夜</span>
+      </span>
+    </button>
+  </div>
+
+  <header id="top-hud">
+    <button id="panorama-btn" type="button" class="hud-pill" aria-pressed="false">
+      <svg class="hud-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 7c4.5 2.2 13.5 2.2 18 0v10c-4.5-2.2-13.5-2.2-18 0V7Z"/>
+        <circle cx="9" cy="11.5" r="1.3"/>
+      </svg>
+      <span>童话全景</span>
+    </button>
+    <button id="settings-btn" type="button" class="hud-pill" popovertarget="settings-popover" aria-haspopup="dialog" aria-controls="settings-popover">
+      <svg class="hud-icon dawn-bell-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="4" y1="7" x2="20" y2="7"/>
+        <line x1="4" y1="12" x2="20" y2="12"/>
+        <line x1="4" y1="17" x2="20" y2="17"/>
+        <circle cx="9" cy="7" r="2" fill="currentColor"/>
+        <circle cx="15" cy="12" r="2" fill="currentColor"/>
+        <circle cx="10" cy="17" r="2" fill="currentColor"/>
+      </svg>
+      <span>调色与互动</span>
+    </button>
+  </header>
+
+  <div id="title-block" aria-hidden="false">
+    <h1 id="merry-title">Merry Christmas</h1>
+  </div>
+
+  <aside id="blessing-card" aria-live="polite">
+    <div id="blessing-header"></div>
+    <div id="blessing-body"></div>
+  </aside>
+
+  <nav id="bottom-dock" aria-label="底部控制栏">
+    <div id="theme-capsule" class="dawn-gooey-tabs" role="group" aria-label="主题切换">
+      <span id="theme-slider" aria-hidden="true"></span>
+      <button type="button" class="theme-btn" data-theme-btn="gingerbread" aria-pressed="true">奶油姜饼</button>
+      <button type="button" class="theme-btn" data-theme-btn="strawberry" aria-pressed="false">草莓云朵</button>
+    </div>
+
+    <div class="dock-actions">
+      <button id="music-btn" type="button" class="dock-btn dawn-squash-btn" title="音乐开关" aria-label="音乐开关" aria-pressed="true">
+        <span id="eq-bars" class="eq-bars dawn-eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </button>
+
+      <button id="replay-btn" type="button" class="dock-btn" title="重播童话故事" aria-label="重播童话故事">
+        <svg class="dock-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+          <path d="M3 3v5h5"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <div id="settings-popover" popover="auto" role="dialog" aria-label="调色与互动面板">
+    <div class="popover-header">
+      <h2 class="popover-title">绘本调色与互动</h2>
+      <button id="popover-close-btn" type="button" class="popover-close" aria-label="关闭面板">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="popover-body">
+      <div class="control-group">
+        <div class="control-label-row">
+          <label for="glow-slider">暖光氛围</label>
+          <output id="glow-val" for="glow-slider">1.50</output>
+        </div>
+        <input id="glow-slider" class="story-range" type="range" min="0.5" max="1.5" step="0.05" value="1.50">
+      </div>
+
+      <div class="control-group">
+        <div class="control-label-row">
+          <label for="snow-slider">糖霜雪量</label>
+          <output id="snow-val" for="snow-slider">1.80</output>
+        </div>
+        <input id="snow-slider" class="story-range" type="range" min="0.3" max="1.8" step="0.05" value="1.80">
+      </div>
+
+      <div class="control-group">
+        <div class="control-label-row">
+          <span class="control-label-text">画质模式</span>
+        </div>
+        <div class="quality-segmented" role="group" aria-label="画质模式">
+          <button type="button" class="quality-btn" data-quality-btn="low" aria-pressed="false">省电</button>
+          <button type="button" class="quality-btn" data-quality-btn="balanced" aria-pressed="false">均衡</button>
+          <button type="button" class="quality-btn" data-quality-btn="high" aria-pressed="true">高清</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <div class="control-label-row">
+          <span class="control-label-text">快捷互动</span>
+        </div>
+        <div class="popover-actions">
+          <button id="popover-panorama-btn" type="button" class="popover-action-btn">童话全景</button>
+          <button id="popover-replay-btn" type="button" class="popover-action-btn">重播开场</button>
+        </div>
+      </div>
+
+      <div id="debug-section-host"></div>
+    </div>
+  </div>
+
+  <div id="toast-stack" class="dawn-toast-stack" aria-live="polite" aria-atomic="false"></div>
+  <div id="dawn-spark-host" class="dawn-spark-host" aria-hidden="true"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
